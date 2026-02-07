@@ -1,78 +1,90 @@
-﻿@page
-@model LoginModel
+﻿@using Learnify.Models;
+@model LoginModel;
 
 @{
-    ViewData["Title"] = "Log in";
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
 }
 
-<div class="container py-5" style="max-width: 900px;">
-    <div class="row justify-content-center align-items-center">
-
-        
-        <div class="col-md-6 mb-4 d-none d-md-block">
-            <div class="text-center">
-                <img src="~/images/learnify-logo.png" alt="Learnify Logo" class="img-fluid rounded shadow-sm" style="max-height:300px;">
-                <h2 class="mt-4 text-primary">Welcome Back!</h2>
-                <p class="text-muted">Log in to continue learning and access your courses.</p>
+<div class="account-container">
+    <div class="account-box">
+        <h2 class="text-center mb-4">Login</h2>
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
-        </div>
-
-        <!-- Right side: login form -->
-        <div class="col-md-6">
-            <div class="card shadow-lg border-0 rounded-4">
-                <div class="card-body p-4 p-md-5">
-                    <h3 class="card-title mb-4 text-center text-primary">Log In to Learnify</h3>
-
-                    <form id="account" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
-
-                        <!-- Email -->
-                        <div class="form-floating mb-3">
-                            <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" autocomplete="username" />
-                            <label asp-for="Input.Email">Email</label>
-                            <span asp-validation-for="Input.Email" class="text-danger"></span>
-                        </div>
-
-                        <!-- Password -->
-                        <div class="form-floating mb-3">
-                            <input asp-for="Input.Password" class="form-control" placeholder="Password" autocomplete="current-password" />
-                            <label asp-for="Input.Password">Password</label>
-                            <span asp-validation-for="Input.Password" class="text-danger"></span>
-                        </div>
-
-                        <!-- Remember Me -->
-                        <div class="form-check mb-4">
-                            <input asp-for="Input.RememberMe" class="form-check-input" />
-                            <label asp-for="Input.RememberMe" class="form-check-label">Remember Me</label>
-                        </div>
-
-                        <!-- Login Button -->
-                        <button type="submit" class="btn btn-primary w-100 btn-lg mb-3 shadow-sm"
-                                style="background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); border: none;">
-                            Log In
-                        </button>
-
-                        <!-- Links -->
-                        <div class="text-center">
-                            <p class="mb-1">
-                                <a asp-page="./ForgotPassword" class="text-primary">Forgot your password?</a>
-                            </p>
-                            <p class="mb-1">
-                                <a asp-page="./Register" class="text-primary">Register as a new user</a>
-                            </p>
-                            <p class="mb-0">
-                                <a asp-page="./ResendEmailConfirmation" class="text-primary">Resend email confirmation</a>
-                            </p>
-                        </div>
-                    </form>
-
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="input-group">
+                    <input asp-for="Password" class="form-control" type="password" id="passwordField" />
+                    <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                        Show
+                    </button>
                 </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
             </div>
-        </div>
-
+            <div class="float-end">
+                <a asp-controller="Account" asp-action="VerifyEmail" class="text-decoration-none">
+                    Forgot password?
+                </a>
+            </div>
+            <div class="form-check mb-3">
+                <label class="form-check-label">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    @Html.DisplayNameFor(a => a.RememberMe)
+                </label>
+            </div>
+            <input type="submit" value="Login" class="btn btn-success w-100 p-2" />
+            <p class="text-center mt-2">
+                Don't have an account? <a asp-controller="Account" asp-action="Register" class="text-decoration-none">Register</a>
+            </p>
+            <div class="text-center">
+                <a asp-controller="Home" asp-action="Index" class="text-decoration-none mt-3">Back</a>
+            </div>
+        </form>
     </div>
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password field toggle
+            const togglePassword = document.querySelector('#togglePassword');
+            const password = document.querySelector('#passwordField');
+
+            togglePassword.addEventListener('click', function() {
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+
+                // Toggle the button text
+                this.textContent = type === 'text' ? 'Hide' : 'Show';
+            });
+        });
+    </script>
+
+    <style>
+        .input-group .btn {
+            border-left: 0;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            min-width: 65px;
+        }
+
+        .input-group .form-control:focus {
+            z-index: 3;
+        }
+
+            .input-group .form-control:focus + .btn {
+                border-color: #86b7fe;
+                box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+            }
+    </style>
 }
