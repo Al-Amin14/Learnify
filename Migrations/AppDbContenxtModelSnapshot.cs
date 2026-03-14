@@ -316,6 +316,14 @@ namespace learnify.Migrations
                     b.Property<int>("Course_Id")
                         .HasColumnType("int");
 
+                    b.Property<string>("Question")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TeacherId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -373,8 +381,9 @@ namespace learnify.Migrations
                     b.Property<int>("Quiz_Id")
                         .HasColumnType("int");
 
-                    b.Property<int>("Student_Id")
-                        .HasColumnType("int");
+                    b.Property<string>("Student_Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Result_Id");
 
