@@ -29,3 +29,9 @@ appsettings.json
 # IDE / Editor
 .vscode/
 .idea/
+# Web Deploy credentials (never commit)
+*.publishSettings
+*.pubxml.user
+
+# Local secrets
+.env
